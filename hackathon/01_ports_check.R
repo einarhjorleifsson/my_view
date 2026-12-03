@@ -1,8 +1,8 @@
 # Notebook 01 (individual trips), its chunk `check-ports` on ogis: every
 # position, in port or at sea --------------------------------------------------
 #
-# Input:  notebook 01's positions after its segmentation, made by
-#         prepare/01_segments.R, and the case study's own harbours.
+# Input:  notebook 01's saved positions (EM4SSF_trips_C.csv.gz in the clone's
+#         output/<case study>/), and the case study's own harbours.
 # Output: none written. The page, served on this computer (127.0.0.1:8842).
 #
 # The notebook's leaflet map shows the positions in port (red) and at sea
@@ -26,11 +26,11 @@ library(ogis)
 duckdb_config(threads = 4, memory_limit = "5GB", TimeZone = "UTC")
 # config.R's anchorage_file
 harbours_file <- "~/stasi/em4ssf/R_code/hackathon/data/anchorage/CS1_italy/potential_anchorage_sites_original.shp"
-# made by prepare/01_segments.R
-segments_file <- "~/stasi/em4ssf/data/my_view/CS1_italy/segments_01.parquet"
+# notebook 01's output
+trips_file <- "~/stasi/em4ssf/R_code/hackathon/output/CS1_italy/EM4SSF_trips_C.csv.gz"
 port <- 8842
 
-seg <- open_dataset(segments_file) |>
+seg <- open_dataset(trips_file, format = "csv", parser_options = list(nullstr = "NA")) |>
   transmute(vessel = as.character(as.integer(VESSEL_ID)), time = DATE_TIME, lon = LONGITUDE, lat = LATITUDE,
             place = if_else(in_port, "In port", "At sea"), speed_kn = round(SPEED, 2), device_kn = round(SPEED_device, 2), trip_id) |>
   compute(name = "seg")

@@ -11,16 +11,11 @@ in a browser, none yet reviewed by a person.
 
 ## Setup
 
-- R with `ogis` (2026.12.02.9 or later), `duckdbfs`, `dplyr`, `sf` and
-  `callr`, and the packages `R_code/hackathon` itself needs.
+- R with `ogis` (2026.12.02.9 or later), `duckdbfs`, `dplyr` and `sf`.
 - The `R_code` clone beside this folder, its notebooks knitted. Each
-  script names the files it reads at its top: change a path there for
-  another place or another case study.
-- Two tables the notebooks make and do not save are made once by the
-  scripts in `prepare/`, which run the notebooks' own code as it is in
-  the clone: `Rscript prepare/01_segments.R` (for the two notebook 01
-  pages) and `Rscript prepare/04_soak.R` (for the soak page, a few
-  minutes). Run them again after the notebooks are knitted again.
+  script reads only the files the notebooks save, and names them at its
+  top: change a path there for another place or another case study.
+  After the notebooks are knitted again, restart the pages.
 - Run a page from this folder: `Rscript hackathon/<script>.R` serves it
   until stopped; or `source()` it in R, then `og_stop()`.
 
@@ -38,9 +33,9 @@ Nothing is sourced, and nothing is written in `R_code`.
   through by parameter and value.
 - `01_ports_check.R` (8842): notebook 01's positions in port and at sea,
   all of them, not a sample of 20,000.
-- `01_trips_check.R` (8843): notebook 01's Shiny trip check and its maps
-  of the trips removed as spurious: a vessel, a trip at a time, the speed
-  over time, the gaps marked.
+- `01_trips_check.R` (8843): notebook 01's Shiny trip check: a vessel, a
+  trip at a time, the speed over time, the gaps marked. The trips removed
+  as spurious are not saved by the notebook, so they are not shown.
 - `02_validated_check.R` (8844): notebook 02's Shiny check of the
   validated labels: activity, gear and validated trip as lanes under the
   speed.
@@ -52,7 +47,8 @@ Nothing is sourced, and nothing is written in `R_code`.
   `Rscript hackathon/03_threshold_check.R 2.5` tries another threshold.
 - `04_soak_pairs.R` (8846): notebook 04's plot of one haul and its
   matched setting becomes any pair, the window running from the setting
-  to the haul.
+  to the haul. The notebook saves a setting by its mean time only, so the
+  setting is the position nearest that time.
 
 Notebook 05 draws nothing yet. The notebooks' charts that are not maps
 (histograms, the tornado, scores, the agreement's tiles) stay ggplot's.
@@ -70,7 +66,7 @@ page, built layer by layer, carries the same colours in its script.
 ## Notes
 
 - This repository holds code only. The case-study data are the
-  partners': they stay in the `R_code` clone and the local cache, the
+  partners': they stay in the `R_code` clone, the
   pages are served on this computer only (127.0.0.1), and no page is
   bundled or published.
 - A page of a large table takes 10 to 20 seconds to show its first vessel.
